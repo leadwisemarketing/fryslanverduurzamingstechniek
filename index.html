@@ -1868,6 +1868,11 @@
       .veld-fout { margin: 0.35rem 0 0; font-size: 0.85rem; line-height: 1.4; color: #c62828; }
       .veld-fout:empty { display: none; }
       .field input[aria-invalid="true"] { border-color: #c62828; box-shadow: none; }
+      /* Melding over dubbele ISDE-subsidie */
+      .mini-dubbel { margin: 0.8rem 0 0; padding: 0.55rem 0.8rem; font-size: 0.9rem; line-height: 1.45; color: var(--text); border: 1px dashed var(--brand-200); border-radius: var(--radius-sm); }
+      .mini-dubbel.actief { color: var(--brand-dark); background: var(--brand-50); border-style: solid; }
+      .mini-dubbel i { color: var(--brand); }
+      .mini-dubbel small { display: block; margin-top: 0.25rem; font-size: 0.8rem; color: var(--muted); }
     </style>
   </head>
   <body>
@@ -1960,7 +1965,7 @@
               </a>
               <a href="#isolatieglas">
                 <i class="fas fa-window-maximize"></i>
-                <span><strong>Isolatieglas</strong><small>HR++ en triple glas</small></span>
+                <span><strong>Isolatieglas</strong><small>HR++ glas</small></span>
               </a>
               <a href="#diensten" class="dropdown-all">Bekijk alle isolatie <i class="fas fa-arrow-right"></i></a>
             </div>
@@ -2009,6 +2014,7 @@
                 <label><input type="checkbox" value="3" /><span>Bodem</span></label>
                 <label><input type="checkbox" value="4" /><span>HR++ glas</span></label>
               </fieldset>
+              <p class="mini-dubbel" id="mini-dubbel" aria-live="polite"></p>
               <div class="mini-result" id="mini-result" aria-live="polite"></div>
               </div></div>
             </form>
@@ -2081,7 +2087,7 @@
             <a href="#isolatieglas" class="service-tile">
               <div class="tile-icon"><i class="fas fa-window-maximize"></i></div>
               <h3>Isolatieglas</h3>
-              <p>HR++ of triple glas voor comfort tot aan het raam en minder tocht en condens.</p>
+              <p>HR++ glas voor comfort tot aan het raam en minder tocht en condens.</p>
               <span class="link-arrow">Meer over isolatieglas <i class="fas fa-arrow-right"></i></span>
             </a>
           </div>
@@ -2155,7 +2161,7 @@
               <li>Biobased mogelijk met cellulose</li>
             </ul>
             <div class="subsidy-box">
-              <span class="label">ISDE-subsidie 2026</span>
+              <span class="label">ISDE-subsidie 2027</span>
               <strong>€ 16,25 per m²</strong>
               <small>€ 32,50 per m² bij twee of meer isolatiemaatregelen. Met cellulose + € 5 per m² biobased bonus.</small>
             </div>
@@ -2179,7 +2185,7 @@
         <div class="container service-grid reverse">
           <div class="service-text">
             <span class="eyebrow"><i class="fas fa-layer-group"></i> Spouwmuurisolatie</span>
-            <h2>Veel effect, nauwelijks overlast</h2>
+            <h2>Veel effect, altijd klaar in één dag</h2>
             <p class="lead">
               Veel woningen hebben een buitenmuur met een holle ruimte, de spouw, die niet of nauwelijks geïsoleerd is. Wij controleren
               eerst of uw spouw geschikt is. Daarna boren we kleine gaatjes in de voegen, blazen de spouw vol en werken de gaatjes netjes af
@@ -2220,15 +2226,15 @@
               </div>
             </div>
             <ul class="check-list">
-              <li>Meestal binnen één dag klaar</li>
+              <li>Altijd binnen één dag klaar</li>
               <li>Geen werk aan de binnenkant van uw huis</li>
               <li>Gaatjes afgewerkt in de kleur van het voegwerk</li>
               <li>Vooraf controle van de spouw</li>
             </ul>
             <div class="subsidy-box">
-              <span class="label">ISDE-subsidie 2026</span>
-              <strong>€ 5,25 per m²</strong>
-              <small>€ 10,50 per m² bij twee of meer isolatiemaatregelen.</small>
+              <span class="label">ISDE-subsidie 2027</span>
+              <strong>€ 6,00 per m²</strong>
+              <small>€ 12,00 per m² bij twee of meer isolatiemaatregelen.</small>
             </div>
             <dl class="facts">
               <div>
@@ -2294,7 +2300,7 @@
               <li>Vochtbestendig materiaal</li>
             </ul>
             <div class="subsidy-box">
-              <span class="label">ISDE-subsidie 2026</span>
+              <span class="label">ISDE-subsidie 2027</span>
               <strong>€ 3,00 per m²</strong>
               <small>€ 6,00 per m² bij twee of meer isolatiemaatregelen.</small>
             </div>
@@ -2373,7 +2379,7 @@
               <li>Ook bij vloerverwarming</li>
             </ul>
             <div class="subsidy-box">
-              <span class="label">ISDE-subsidie 2026</span>
+              <span class="label">ISDE-subsidie 2027</span>
               <strong>€ 5,50 per m²</strong>
               <small>€ 11,00 per m² bij twee of meer isolatiemaatregelen.</small>
             </div>
@@ -2411,16 +2417,6 @@
                 </div>
                 <p>Dubbel glas met een warmtereflecterende coating en een spouw gevuld met edelgas. Past vaak in uw bestaande kozijnen.</p>
               </article>
-              <article class="material">
-                <div class="material-head">
-                  <h3>Triple glas (HR+++)</h3>
-                  <span class="chip">Drie lagen</span>
-                </div>
-                <p>
-                  Drie glasbladen en twee gevulde spouwen voor de hoogste isolatiewaarde. Dikker en zwaarder, daarom vaak in combinatie met
-                  een nieuw kozijn.
-                </p>
-              </article>
             </div>
             <div class="service-actions">
               <a href="#contact" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Advies over isolatieglas</a>
@@ -2432,7 +2428,7 @@
               <div class="tile-icon"><i class="fas fa-window-maximize"></i></div>
               <div>
                 <h3>Isolatieglas in het kort</h3>
-                <span>HR++ of triple glas</span>
+                <span>HR++ glas</span>
               </div>
             </div>
             <ul class="check-list">
@@ -2442,19 +2438,14 @@
               <li>Vooraf controle van uw kozijnen</li>
             </ul>
             <div class="subsidy-box">
-              <span class="label">ISDE-subsidie 2026 · HR++</span>
-              <strong>€ 25 per m²</strong>
-              <small>€ 50 per m² bij twee of meer isolatiemaatregelen.</small>
-            </div>
-            <div class="subsidy-box">
-              <span class="label">ISDE-subsidie 2026 · Triple glas</span>
-              <strong>€ 111 per m²</strong>
-              <small>€ 222 per m² bij twee of meer maatregelen. Alleen in combinatie met een nieuw kozijn.</small>
+              <span class="label">ISDE-subsidie 2027 · HR++</span>
+              <strong>€ 30 per m²</strong>
+              <small>€ 60 per m² bij twee of meer isolatiemaatregelen.</small>
             </div>
             <dl class="facts">
               <div>
                 <dt>Subsidie-eis</dt>
-                <dd>HR++ U ≤ 1,2 · triple U ≤ 0,7</dd>
+                <dd>U ≤ 1,2</dd>
               </div>
               <div>
                 <dt>Oppervlak</dt>
@@ -2538,7 +2529,7 @@
           </div>
           <div class="subsidy-layout">
             <div class="table-card">
-              <h3>ISDE-bedragen 2026</h3>
+              <h3>ISDE-bedragen 2027</h3>
               <p class="card-sub">Subsidie per m² voor eigenaar-bewoners, bij één maatregel en bij twee of meer maatregelen.</p>
               <div class="table-wrap">
                 <table class="subsidy-table">
@@ -2559,8 +2550,8 @@
                     </tr>
                     <tr>
                       <td>Spouwmuurisolatie</td>
-                      <td class="num">€ 5,25</td>
-                      <td class="num strong">€ 10,50</td>
+                      <td class="num">€ 6,00</td>
+                      <td class="num strong">€ 12,00</td>
                       <td class="num">10 – 170 m²</td>
                     </tr>
                     <tr>
@@ -2577,14 +2568,8 @@
                     </tr>
                     <tr>
                       <td>HR++ glas</td>
-                      <td class="num">€ 25</td>
-                      <td class="num strong">€ 50</td>
-                      <td class="num">3 – 45 m²</td>
-                    </tr>
-                    <tr>
-                      <td>Triple glas + kozijn</td>
-                      <td class="num">€ 111</td>
-                      <td class="num strong">€ 222</td>
+                      <td class="num">€ 30</td>
+                      <td class="num strong">€ 60</td>
                       <td class="num">3 – 45 m²</td>
                     </tr>
                   </tbody>
@@ -2636,7 +2621,7 @@
                 </div>
                 <div class="calc-note"></div>
               </div>
-              <div class="calc-row" data-rate="5.25" data-min="10" data-max="170" data-cat="spouw">
+              <div class="calc-row" data-rate="6" data-min="10" data-max="170" data-cat="spouw">
                 <label><input type="checkbox" /> Spouwmuurisolatie</label>
                 <div class="m2-input">
                   <input
@@ -2659,7 +2644,7 @@
                 </div>
                 <div class="calc-note"></div>
               </div>
-              <div class="calc-row" data-rate="3" data-min="20" data-max="130" data-cat="bodem">
+              <div class="calc-row" data-rate="3" data-min="20" data-max="130" data-cat="vloer">
                 <label><input type="checkbox" /> Bodemisolatie</label>
                 <div class="m2-input">
                   <input type="number" min="0" value="50" inputmode="numeric" aria-label="Oppervlak bodemisolatie in m²" disabled /><span
@@ -2668,19 +2653,10 @@
                 </div>
                 <div class="calc-note"></div>
               </div>
-              <div class="calc-row" data-rate="25" data-min="3" data-max="45" data-cat="glas">
+              <div class="calc-row" data-rate="30" data-min="3" data-max="45" data-cat="glas">
                 <label><input type="checkbox" /> HR++ glas</label>
                 <div class="m2-input">
                   <input type="number" min="0" value="12" inputmode="numeric" aria-label="Oppervlak HR++ glas in m²" disabled /><span
-                    >m²</span
-                  >
-                </div>
-                <div class="calc-note"></div>
-              </div>
-              <div class="calc-row" data-rate="111" data-min="3" data-max="45" data-cat="glas">
-                <label><input type="checkbox" /> Triple glas + kozijn</label>
-                <div class="m2-input">
-                  <input type="number" min="0" value="12" inputmode="numeric" aria-label="Oppervlak triple glas in m²" disabled /><span
                     >m²</span
                   >
                 </div>
@@ -2693,7 +2669,7 @@
                 <div class="calc-extra" id="calc-extra" hidden></div>
               </div>
               <p class="calc-disclaimer">
-                Indicatie op basis van de ISDE-bedragen 2026 van RVO en de gemeentelijke regelingen zoals gepubliceerd in december 2026.
+                Indicatie op basis van de ISDE-bedragen 2027 van RVO en de gemeentelijke regelingen zoals gepubliceerd in december 2026.
                 Gemeentelijk budget is beperkt: op is op. Uw adres zoeken we op via de adresdienst van het Kadaster (PDOK); wij bewaren het
                 niet. Het werkelijke bedrag hangt af van het gebruikte materiaal, de exacte oppervlakte en de voorwaarden op het moment van
                 aanvragen.
@@ -2832,14 +2808,15 @@
             <details>
               <summary>Kan ik vloer- en bodemisolatie combineren?</summary>
               <p>
-                Ja. Volgens de ISDE-voorwaarden kunt u voor beide subsidie krijgen, mits het oppervlak samen minimaal 20 m² is en u ze in
-                dezelfde aanvraag meeneemt. We adviseren u graag over de beste combinatie voor uw kruipruimte.
+                Ja, dat kan. Liggen ze in dezelfde kruipruimte, dan krijgt u via de ISDE voor één van de twee subsidie. Isoleert u verschillende
+                ruimtes, dan kunt u voor beide subsidie krijgen, mits het oppervlak samen minimaal 20 m² is en u ze in dezelfde aanvraag
+                meeneemt. We adviseren u graag over de beste combinatie voor uw kruipruimte.
               </p>
             </details>
             <details>
               <summary>Hoe lang duurt het werk?</summary>
               <p>
-                Spouwmuur-, vloer- en bodemisolatie zijn vaak binnen één dag klaar. Dakisolatie en het vervangen van glas hangen af van de
+                Spouwmuurisolatie is altijd binnen één dag klaar, vloer- en bodemisolatie vaak ook. Dakisolatie en het vervangen van glas hangen af van de
                 omvang. In de offerte staat een duidelijke planning.
               </p>
             </details>
@@ -3204,6 +3181,7 @@
       const miniHn = document.getElementById("mini-huisnummer");
       const miniMelding = document.getElementById("mini-melding");
       const miniResult = document.getElementById("mini-result");
+      const miniDubbel = document.getElementById("mini-dubbel");
       const miniUitklap = document.getElementById("mini-uitklap");
       const miniKeuze = Array.from(miniEl.querySelectorAll('input[type="checkbox"]'));
       const vinkje = (i) => rows[i].querySelector('input[type="checkbox"]');
@@ -3244,7 +3222,7 @@
           calculate();
         }),
       );
-      function toonMini(isde, gemeente) {
+      function toonMini(isde, gemeente, aantal, vloerEnBodem) {
         if (!miniActief) return;
         miniKeuze.forEach((c) => (c.checked = vinkje(c.value).checked));
         miniMelding.textContent = adresEl.textContent;
@@ -3253,6 +3231,15 @@
         }
         miniUitklap.classList.toggle("open", !!gemEl.value);
         if (!gemEl.value) return;
+        /* Verdubbeling van de ISDE vanaf 2 bouwdelen */
+        miniDubbel.classList.toggle("actief", aantal >= 2);
+        miniDubbel.innerHTML =
+          (aantal >= 2
+            ? '<i class="fas fa-circle-check"></i> <strong>Dubbele ISDE-subsidie:</strong> u combineert ' + aantal + " bouwdelen."
+            : "<strong>Tip:</strong> isoleert u 2 bouwdelen, dan verdubbelt uw ISDE-subsidie.") +
+          (vloerEnBodem
+            ? "<small>Vloer en bodem in dezelfde kruipruimte tellen als één bouwdeel. We rekenen met het hoogste bedrag.</small>"
+            : "");
         if (!isde) {
           miniResult.innerHTML = "<small>Kies hierboven wat u wilt isoleren, dan ziet u het totaalbedrag.</small>";
           return;
@@ -3294,10 +3281,13 @@
           }
           if (m2 > max) note.textContent = "Subsidie geldt voor maximaal " + max + " m².";
           categories.add(row.dataset.cat);
-          items.push({ area: Math.min(m2, max), rate });
+          items.push({ cat: row.dataset.cat, bedrag: Math.min(m2, max) * rate });
         });
         const factor = categories.size >= 2 ? 2 : 1;
-        const total = items.reduce((sum, item) => sum + item.area * item.rate * factor, 0);
+        /* Vloer en bodem in dezelfde kruipruimte: RVO geeft subsidie voor één van de twee, dus alleen het hoogste bedrag */
+        const vloerBodem = items.filter((item) => item.cat === "vloer").map((item) => item.bedrag);
+        const total =
+          factor * (items.reduce((sum, item) => (item.cat === "vloer" ? sum : sum + item.bedrag), 0) + Math.max(0, ...vloerBodem));
         totalEl.textContent = euro(total);
         const g = GEMEENTEN.find((x) => x[0] === gemEl.value);
         extraEl.hidden = !gemEl.value;
@@ -3328,7 +3318,10 @@
         } else {
           statusEl.textContent = "Selecteer één of meer maatregelen.";
         }
-        toonMini(total, g && g[1] && new Date() <= new Date(g[4] + "T23:59:59") ? g : null);
+        if (vloerBodem.length > 1) {
+          statusEl.textContent += " Vloer en bodem in dezelfde kruipruimte tellen als één: we rekenen met het hoogste bedrag.";
+        }
+        toonMini(total, g && g[1] && new Date() <= new Date(g[4] + "T23:59:59") ? g : null, categories.size, vloerBodem.length > 1);
       }
       rows.forEach((row) => {
         row.querySelectorAll("input").forEach((input) => {
