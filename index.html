@@ -1864,6 +1864,10 @@
       .hero-titel b, .hero-titel span { display: block; white-space: nowrap; font-weight: inherit; }
       .hero-titel b { font-size: 1.9rem; font-size: 8.55cqw; line-height: 1.15; }
       .hero-titel span { font-size: 1.35rem; font-size: 6.3cqw; line-height: 1.3; }
+      /* Foutmeldingen in het contactformulier */
+      .veld-fout { margin: 0.35rem 0 0; font-size: 0.85rem; line-height: 1.4; color: #c62828; }
+      .veld-fout:empty { display: none; }
+      .field input[aria-invalid="true"] { border-color: #c62828; box-shadow: none; }
     </style>
   </head>
   <body>
@@ -2876,21 +2880,24 @@
                 <li><i class="fas fa-check"></i> Inclusief ISDE- en gemeentelijke subsidiecheck</li>
               </ul>
             </div>
-            <form class="contact-form" id="contact-form">
+            <form class="contact-form" id="contact-form" novalidate>
               <!-- spambeveiliging: onzichtbaar veld, mensen laten dit leeg -->
               <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display: none" />
               <div class="form-grid">
                 <div class="field">
                   <label for="naam">Naam</label>
-                  <input id="naam" name="naam" type="text" autocomplete="name" required />
+                  <input id="naam" name="naam" type="text" autocomplete="name" required aria-describedby="fout-naam" />
+                  <p class="veld-fout" id="fout-naam" aria-live="polite"></p>
                 </div>
                 <div class="field">
                   <label for="telefoon">Telefoonnummer</label>
-                  <input id="telefoon" name="telefoon" type="tel" autocomplete="tel" required />
+                  <input id="telefoon" name="telefoon" type="tel" autocomplete="tel" required aria-describedby="fout-telefoon" />
+                  <p class="veld-fout" id="fout-telefoon" aria-live="polite"></p>
                 </div>
                 <div class="field">
                   <label for="email">E-mailadres</label>
-                  <input id="email" name="email" type="email" autocomplete="email" required />
+                  <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="fout-email" />
+                  <p class="veld-fout" id="fout-email" aria-live="polite"></p>
                 </div>
                 <div class="field">
                   <label for="adres">Postcode + huisnummer</label>
@@ -3343,19 +3350,63 @@
         formStatus.className = "";
         formStatus.textContent = "";
       });
+      /* Controle van naam, telefoonnummer en e-mailadres */
+      const telNummer = (v) => v.replace(/[\s().\/-]/g, "").replace(/^(?:\+|00)310?/, "0");
+      const controles = {
+        naam: (v) => (v.trim() ? "" : "Vul uw naam in."),
+        telefoon: (v) => {
+          const nr = telNummer(v);
+          if (!nr) return "Vul uw telefoonnummer in.";
+          if (!/^\d+$/.test(nr)) return "Gebruik alleen cijfers, bijvoorbeeld 06 12345678.";
+          if (nr.startsWith("06")) {
+            if (nr.length !== 10) return "Een 06-nummer heeft 10 cijfers. U heeft er " + nr.length + " ingevuld.";
+            return /^06[1-58]/.test(nr) ? "" : "Dit 06-nummer bestaat niet. Controleer het nummer.";
+          }
+          return /^0[1-9]\d{8}$/.test(nr) ? "" : "Vul een geldig nummer van 10 cijfers in, bijvoorbeeld 06 12345678.";
+        },
+        email: (v) => {
+          if (!v.trim()) return "Vul uw e-mailadres in.";
+          return /^[a-z0-9_%+'-]+(\.[a-z0-9_%+'-]+)*@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(v.trim())
+            ? ""
+            : "Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl.";
+        },
+      };
+      function controleer(id) {
+        const veld = document.getElementById(id);
+        const fout = controles[id](veld.value);
+        document.getElementById("fout-" + id).textContent = fout;
+        veld.setAttribute("aria-invalid", fout ? "true" : "false");
+        return !fout;
+      }
+      Object.keys(controles).forEach((id) => {
+        const veld = document.getElementById(id);
+        veld.addEventListener("blur", () => {
+          if (veld.value.trim()) controleer(id);
+        });
+        veld.addEventListener("input", () => {
+          if (veld.getAttribute("aria-invalid") === "true") controleer(id);
+        });
+      });
+      /* Voorkomt dat de knop verschuift tijdens het klikken */
+      submitBtn.addEventListener("mousedown", (e) => e.preventDefault());
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         const data = new FormData(form);
         if (data.get("botcheck")) return;
+        const fouten = Object.keys(controles).filter((id) => !controleer(id));
+        if (fouten.length) {
+          document.getElementById(fouten[0]).focus();
+          return;
+        }
         const interesse = data.getAll("interesse").join(", ") || "-";
         const payload = {
           access_key: WEB3FORMS_KEY,
           subject: "Nieuwe adviesaanvraag via website - " + data.get("naam"),
           from_name: "Website Fryslân Verduurzamingstechniek",
-          replyto: data.get("email"),
+          replyto: data.get("email").trim(),
           Naam: data.get("naam"),
-          Telefoon: data.get("telefoon"),
-          "E-mail": data.get("email"),
+          Telefoon: telNummer(data.get("telefoon")),
+          "E-mail": data.get("email").trim(),
           "Postcode + huisnummer": data.get("adres") || "-",
           Interesse: interesse,
           Bericht: data.get("bericht") || "-",
