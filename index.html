@@ -1870,7 +1870,7 @@
     <!-- ============================================================
        Header
   ============================================================ -->
-    <header class="site-header" id="top">
+    <header class="site-header">
       <div class="container header-inner">
         <a href="#top" class="brand" aria-label="Fryslân Verduurzamingstechniek, naar boven">
           <svg class="brand-logo" viewBox="165 255 930 665" role="img" aria-label="Fryslân Verduurzamingstechniek">
@@ -3060,6 +3060,14 @@
       }
       toggle.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
       nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+      /* Logo: helemaal naar boven */
+      document.querySelectorAll(".brand").forEach((logo) =>
+        logo.addEventListener("click", (e) => {
+          e.preventDefault();
+          setMenu(false);
+          window.scrollTo({ top: 0 });
+        }),
+      );
       /* Uitklapmenu Isolatie */
       const dropdown = document.querySelector(".nav-dropdown");
       const dropdownToggle = dropdown.querySelector(".nav-dropdown-toggle");
