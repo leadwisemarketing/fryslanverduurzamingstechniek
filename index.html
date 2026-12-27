@@ -1873,6 +1873,8 @@
       .mini-dubbel.actief { color: var(--brand-dark); background: var(--brand-50); border-style: solid; }
       .mini-dubbel i { color: var(--brand); }
       .mini-dubbel small { display: block; margin-top: 0.25rem; font-size: 0.8rem; color: var(--muted); }
+      .calc-dubbel { margin: 1rem 0; }
+      #calc-status:empty { display: none; }
     </style>
   </head>
   <body>
@@ -2662,6 +2664,7 @@
                 </div>
                 <div class="calc-note"></div>
               </div>
+              <p class="mini-dubbel calc-dubbel" id="calc-dubbel" aria-live="polite"></p>
               <div class="calc-result" aria-live="polite">
                 <span>Geschatte ISDE-subsidie</span>
                 <strong id="calc-total">€ 0,00</strong>
@@ -3222,6 +3225,17 @@
           calculate();
         }),
       );
+      /* Melding over de verdubbeling van de ISDE vanaf 2 bouwdelen, voor beide calculators */
+      function toonDubbel(el, aantal, vloerEnBodem) {
+        el.classList.toggle("actief", aantal >= 2);
+        el.innerHTML =
+          (aantal >= 2
+            ? '<i class="fas fa-circle-check"></i> <strong>Dubbele ISDE-subsidie:</strong> u combineert ' + aantal + " bouwdelen."
+            : "<strong>Tip:</strong> isoleert u 2 bouwdelen, dan verdubbelt uw ISDE-subsidie.") +
+          (vloerEnBodem
+            ? "<small>Vloer en bodem in dezelfde kruipruimte tellen als één bouwdeel. We rekenen met het hoogste bedrag.</small>"
+            : "");
+      }
       function toonMini(isde, gemeente, aantal, vloerEnBodem) {
         if (!miniActief) return;
         miniKeuze.forEach((c) => (c.checked = vinkje(c.value).checked));
@@ -3231,15 +3245,7 @@
         }
         miniUitklap.classList.toggle("open", !!gemEl.value);
         if (!gemEl.value) return;
-        /* Verdubbeling van de ISDE vanaf 2 bouwdelen */
-        miniDubbel.classList.toggle("actief", aantal >= 2);
-        miniDubbel.innerHTML =
-          (aantal >= 2
-            ? '<i class="fas fa-circle-check"></i> <strong>Dubbele ISDE-subsidie:</strong> u combineert ' + aantal + " bouwdelen."
-            : "<strong>Tip:</strong> isoleert u 2 bouwdelen, dan verdubbelt uw ISDE-subsidie.") +
-          (vloerEnBodem
-            ? "<small>Vloer en bodem in dezelfde kruipruimte tellen als één bouwdeel. We rekenen met het hoogste bedrag.</small>"
-            : "");
+        toonDubbel(miniDubbel, aantal, vloerEnBodem);
         if (!isde) {
           miniResult.innerHTML = "<small>Kies hierboven wat u wilt isoleren, dan ziet u het totaalbedrag.</small>";
           return;
@@ -3311,16 +3317,8 @@
           extraEl.innerHTML =
             '<span>Gemeentelijke subsidie</span><small>Voor uw gemeente zoeken wij gratis uit welke subsidie u bovenop de ISDE kunt krijgen. <a href="#contact">Vraag het aan</a></small>';
         }
-        if (categories.size >= 2) {
-          statusEl.textContent = "Dubbel tarief: u combineert " + categories.size + " isolatiemaatregelen.";
-        } else if (categories.size === 1) {
-          statusEl.textContent = "Tip: combineer met een tweede maatregel en het bedrag per m² verdubbelt.";
-        } else {
-          statusEl.textContent = "Selecteer één of meer maatregelen.";
-        }
-        if (vloerBodem.length > 1) {
-          statusEl.textContent += " Vloer en bodem in dezelfde kruipruimte tellen als één: we rekenen met het hoogste bedrag.";
-        }
+        statusEl.textContent = items.length ? "" : "Selecteer één of meer maatregelen.";
+        toonDubbel(document.getElementById("calc-dubbel"), categories.size, vloerBodem.length > 1);
         toonMini(total, g && g[1] && new Date() <= new Date(g[4] + "T23:59:59") ? g : null, categories.size, vloerBodem.length > 1);
       }
       rows.forEach((row) => {
